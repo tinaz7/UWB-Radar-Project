@@ -30,12 +30,12 @@ sds
 
 # Fascicle Kinematics ---------------------------------------------------------
 
-aggregate(ex$FL_Avg,by=list(Speed=ex$Speed),FUN=mean, na.rm=TRUE)
-sds<-aggregate(ex$FL_Avg,by=list(Speed=ex$Speed),FUN=sd, na.rm=TRUE)
+aggregate(ex$FL_Avg,by=list(Assistance=ex$Assistance),FUN=mean, na.rm=TRUE)
+sds<-aggregate(ex$FL_Avg,by=list(Assistance=ex$Assistance),FUN=sd, na.rm=TRUE)
 sds
 
-aggregate(ex$FL_Diff,by=list(Speed=ex$Speed),FUN=mean, na.rm=TRUE)
-sds<-aggregate(ex$FL_Diff,by=list(Speed=ex$Speed),FUN=sd, na.rm=TRUE)
+aggregate(ex$FL_Diff,by=list(Assistance=ex$Assistance),FUN=mean, na.rm=TRUE)
+sds<-aggregate(ex$FL_Diff,by=list(Assistance=ex$Assistance),FUN=sd, na.rm=TRUE)
 sds
 
 aggregate(ex$FA_Avg,by=list(Speed=ex$Speed),FUN=mean, na.rm=TRUE)
@@ -141,7 +141,7 @@ contrast(emmeans(m2, ~ Incline), "pairwise")
 contrast(emmeans(m2, ~ Assistance), "pairwise")
 contrast(emmeans(m2, ~ Speed), "pairwise")
 
-m2 = lme(FL_Avg ~ Incline + Speed + Assistance, random = ~ 1|PID, data=ex, method ='ML', na.action = "na.omit")
+m2 = lme(FL_Avg ~ Incline + Assistance, random = ~ 1|PID, data=ex, method ='ML', na.action = "na.omit")
 # Speed was insignificant (p = 0.1555) and therefore removed
 anova(m2)
 contrast(emmeans(m2, ~ Incline), "pairwise")
@@ -188,7 +188,7 @@ contrast(emmeans(m2, ~ Incline), "pairwise")
 contrast(emmeans(m2, ~ Assistance), "pairwise")
 contrast(emmeans(m2, ~ Speed), "pairwise")
 
-m2 = lme(LG_Avg ~ Incline + Speed, random = ~ 1|PID, data=ex, method ='ML', na.action = "na.omit")
+m2 = lme(LG_Avg ~ Incline + Speed + Assistance, random = ~ 1|PID, data=ex, method ='ML', na.action = "na.omit")
 # Assistance was insignificant (p = 0.0676) and therefore removed
 anova(m2)
 contrast(emmeans(m2, ~ Incline), "pairwise")

@@ -110,11 +110,11 @@ colourset2 = orderedcolors("gem12") .* 0.8;
 
 fig = figure(1); clf
 fig.Units = 'inches';
-fig.Position = [1, 1, 7.16, 2];
+fig.Position = [1, 1, 7.16, 1.8];
 
 fig.PaperUnits = 'inches';
-fig.PaperPosition = [0 0 7.16 2];
-fig.PaperSize = [7.16 2];
+fig.PaperPosition = [0 0 7.16 1.8];
+fig.PaperSize = [7.16 1.8];
 
 tiledlayout(1, 4, 'Padding', 'compact')
 
@@ -157,7 +157,7 @@ xlabel('Fascicle Strain Rate (\%$\cdot$s$^{-1}$)');
 yticklabels([])
 ax = gca; ax.GridColor = [0.25 0.25 0.25]; ax.GridLineWidth = 0.3;
 
-outLoc = 'C:\Users\zheng\OneDrive\Desktop\ENGG7291 Assessment\Paper\Figures';
+outLoc = 'C:\Users\zheng\OneDrive\Desktop\ENGG7291 Assessment\Paper\Figures\Fig5';
 print(fig, [outLoc, '\Decoupling.svg'], '-dsvg');
 %%
 % Between musculoskeletal factors
