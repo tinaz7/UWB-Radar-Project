@@ -41,15 +41,6 @@ for i = 1:51
     modelsFL{3} = fitlme(tbl1, strcat(S21_R_i, " ~ VL_FL + VL_FV + VL_EMG + VL_T + (1|COND)"));
     modelsFL{4} = fitlme(tbl1, strcat(S21_I_i, " ~ VL_FL + VL_FV + VL_EMG + VL_T + (1|COND)"));
    
-    % NoEMG.mat
-    % modelsFL{1} = fitlme(tbl1, strcat(S11_R_i, " ~ MG_FL + MG_FV + MG_Force + (1|PID) + (COND|PID)"));
-    % modelsFL{2} = fitlme(tbl1, strcat(S11_I_i, " ~ MG_FL + MG_FV + MG_Force + (1|PID) + (COND|PID)"));
-    % modelsFL{3} = fitlme(tbl1, strcat(S22_R_i, " ~ LG_EMG + LG_Force + (1|PID) + (COND|PID)"));
-    % modelsFL{4} = fitlme(tbl1, strcat(S22_I_i, " ~ LG_EMG + LG_Force + (1|PID) + (COND|PID)"));
-    % modelsFL{5} = fitlme(tbl1, strcat(S21_R_i, " ~ MG_FL + MG_FV + MG_Force + LG_Force + (1|PID) + (COND|PID)"));
-    % modelsFL{6} = fitlme(tbl1, strcat(S21_I_i, " ~ MG_FL + MG_FV + MG_Force + LG_Force + (1|PID) + (COND|PID)"));
-    
-
     for j = 1:4
         VL_FL_idx = find(strcmp(modelsFL{1, j}.CoefficientNames, 'VL_FL'));
         VL_FL_ES(i, 1, j) = modelsFL{1, j}.Coefficients.Estimate(VL_FL_idx);
@@ -73,10 +64,6 @@ for i = 1:51
     end
 end
 
-%% Save Data
-
-outLoc = "C:\Users\zheng\OneDrive\Desktop\ENGG7291 Data\LME models\Effect Size\VL Data";
-save(fullfile(outLoc, "RectangularES_interpolatedSpline_LP.mat"), "VL_FL_ES", "VL_FV_ES", "VL_EMG_ES", "VL_T_ES")
 %% Resample to MG frequencies
 
 f_VL = 0.1:0.056:2.9;
@@ -100,6 +87,10 @@ for i = 1:4
     VL_T_ES(:, 3, i) = interp1(f_VL, VL_T_ES(:, 3, i), f_MG, method);
 end
 
+%% Save Data
+
+outLoc = "C:\Users\zheng\OneDrive\Desktop\ENGG7291 Data\LME models\Effect Size\VL Data";
+save(fullfile(outLoc, "RectangularES_interpolated_LP.mat"), "VL_FL_ES", "VL_FV_ES", "VL_EMG_ES", "VL_T_ES")
 %% Section 2: Fascicle Length Effect Size Plots
 set(0, 'DefaultAxesTickLabelInterpreter', 'latex');
 set(0, 'DefaultAxesFontSize',12);
